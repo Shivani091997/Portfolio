@@ -45,13 +45,43 @@
     [data-r="nav-links"]{display:none!important}
     [data-r="hamburger"]{display:flex!important}
     [data-r="bigname"]{font-size:18vw!important}
-    [data-r="pricegrid"]{grid-template-columns:1fr!important;max-width:440px;margin-left:auto;margin-right:auto}
     [data-r="featcard"]{grid-template-columns:1fr!important}
     [data-r="statgrid"]{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+  }
+  [data-r="jstep"]:last-child [data-r="jline"]{margin-right:0;background:linear-gradient(90deg,rgba(57,255,142,.6),transparent)}
+  @media(max-width:860px){
+    [data-r="herotags"]{justify-content:center}
+    [data-r="namebr"]{display:none}
+    [data-r="heroname"]{font-size:clamp(34px,10.6vw,72px)!important;white-space:nowrap}
+    [data-r="lbwrap"]{align-items:flex-start!important;padding:14px!important}
+    [data-r="lbox"]{grid-template-columns:1fr!important;height:auto!important;border-radius:22px!important}
+    [data-r="lbimg"]{height:auto!important;max-height:60vh}
+    [data-r="lbtext"]{height:auto!important;overflow:visible!important;padding:26px 20px 30px!important}
+    [data-r="gallery"]{column-count:2!important;column-gap:14px!important}
+    [data-r="gallery"]>*{margin-bottom:14px!important}
+    [data-r="journey"]{grid-template-columns:1fr!important}
+    [data-r="jline"]{display:none}
+    [data-r="jstep"]::before{content:"";position:absolute;left:8px;top:22px;bottom:-28px;width:2px;border-radius:2px;background:linear-gradient(180deg,rgba(57,255,142,.6),rgba(43,123,255,.45))}
+    [data-r="jstep"]:last-child::before{bottom:0;background:linear-gradient(180deg,rgba(57,255,142,.6),transparent)}
+    [data-r="jstep"]>div:last-child{margin-left:34px}
+    [data-r="contactgrid"]{grid-template-columns:minmax(0,1fr)!important}
+    [data-r="statgrid"]>:last-child:nth-child(odd){grid-column:1/-1}
+    #posterField,#deviceFloat{opacity:.35}
   }
   @media(max-width:640px){
     [data-r="gallery"]{column-count:1!important}
     [data-r="contactbtns"] a{width:100%!important;justify-content:center}
+    [data-r="signame"]{height:44px!important}
+    nav > div:last-child > a{padding:9px 16px!important;font-size:13px!important}
+    [data-r="contactcard"]{padding:36px 18px!important;border-radius:26px!important}
+    [data-r="contactgrid"] a{padding:16px!important;gap:14px!important}
+    [data-r="contactgrid"] a span span{white-space:normal!important;overflow-wrap:anywhere}
+    #posterField,#deviceFloat{display:none}
+  }
+  /* touch screens: no custom cursor */
+  @media (hover:none),(pointer:coarse){
+    #sp-cursor,#sp-cursor-dot{display:none!important}
+    body,button{cursor:auto}
   }
 </style>
 </helmet>
@@ -83,9 +113,8 @@
   <div id="sp-cursor-dot" style="position:fixed;top:0;left:0;z-index:9001;pointer-events:none;width:5px;height:5px;background:#39ff8e;border-radius:50%;transform:translate(-50%,-50%);will-change:transform"></div>
 
   <nav style="position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,6vw,90px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(5,5,5,.7),rgba(5,5,5,0))">
-    <button data-cursor onClick="{{ goHome }}" style="display:flex;align-items:center;gap:12px;background:none;border:none">
-      <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2b7bff,#39ff8e);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#050505;box-shadow:0 0 22px rgba(43,123,255,.5)">SP</span>
-      <span style="font-weight:600;font-size:15px;letter-spacing:.01em">Shivani Patidar</span>
+    <button data-cursor data-r="signature" onClick="{{ goHome }}" aria-label="Shivani Patidar — Home" style="position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;background:none;border:none;padding:0;color:#f5f5f7;line-height:1">
+      <img data-r="signame" src="assets/signature.png" alt="Shivani Patidar" width="908" height="272" style="display:block;height:56px;width:auto;margin:-6px 0;filter:drop-shadow(0 0 12px rgba(57,255,142,.25))">
     </button>
     <div data-r="nav-links" style="display:flex;align-items:center;gap:8px;padding:7px;border-radius:40px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px)">
       <sc-for list="{{ nav }}" as="item" hint-placeholder-count="3">
@@ -103,7 +132,7 @@
   </nav>
 
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-  <div style="position:fixed;inset:0;z-index:199;background:rgba(5,5,5,.94);backdrop-filter:blur(22px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:40px">
+  <div style="position:fixed;inset:0;z-index:250;background:rgba(5,5,5,.94);backdrop-filter:blur(22px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:40px">
     <button data-cursor onClick="{{ closeMenu }}" style="position:absolute;top:24px;right:24px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font-size:20px">✕</button>
     <sc-for list="{{ navMobile }}" as="item" hint-placeholder-count="3">
       <button data-cursor onClick="{{ item.go }}" style="background:none;border:none;color:#f5f5f7;font-size:clamp(30px,9vw,42px);font-weight:700;letter-spacing:-.02em;padding:10px">{{ item.label }}</button>
@@ -126,10 +155,10 @@
           <div data-reveal style="display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#39ff8e;margin-bottom:26px">
             <span style="width:8px;height:8px;border-radius:50%;background:#39ff8e;box-shadow:0 0 12px #39ff8e;animation:glowPulse 2s infinite"></span>Hello, I'm
           </div>
-          <h1 data-reveal style="font-size:clamp(46px,7.4vw,112px);font-weight:700;line-height:.94;letter-spacing:-.03em;margin-bottom:24px">
-            Shivani<br><span style="background:linear-gradient(90deg,#2b7bff,#39ff8e,#2b7bff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 6s linear infinite">Patidar</span>
+          <h1 data-reveal data-r="heroname" style="font-size:clamp(46px,7.4vw,112px);font-weight:700;line-height:.94;letter-spacing:-.03em;margin-bottom:24px">
+            Shivani<br data-r="namebr"> <span style="background:linear-gradient(90deg,#2b7bff,#39ff8e,#2b7bff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 6s linear infinite">Patidar</span>
           </h1>
-          <div data-reveal style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">
+          <div data-reveal data-r="herotags" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">
             <span style="padding:8px 16px;border-radius:30px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-size:13px;font-weight:500;letter-spacing:.02em">UI/UX Designer</span>
             <span style="padding:8px 16px;border-radius:30px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-size:13px;font-weight:500;letter-spacing:.02em">Web Designer</span>
             <span style="padding:8px 16px;border-radius:30px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-size:13px;font-weight:500;letter-spacing:.02em">Social Media Designer</span>
@@ -201,13 +230,13 @@
           <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#39ff8e;margin-bottom:16px">// 02 — Experience</div>
           <h2 style="font-size:clamp(38px,6vw,84px);font-weight:700;line-height:.96;letter-spacing:-.03em">My Journey</h2>
         </div>
-        <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
-          <div style="position:absolute;top:42px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(43,123,255,.5),rgba(57,255,142,.5),transparent);z-index:0"></div>
+        <div data-r="journey" style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
           <sc-for list="{{ journey }}" as="step" hint-placeholder-count="3">
-            <div data-reveal data-cursor style="position:relative;z-index:1">
+            <div data-reveal data-cursor data-r="jstep" style="position:relative;z-index:1">
               <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
                 <span style="width:18px;height:18px;border-radius:50%;background:#050505;border:2px solid #39ff8e;box-shadow:0 0 18px rgba(57,255,142,.6);flex-shrink:0"></span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.08em;color:#2b7bff;font-weight:500">{{ step.year }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.08em;color:#2b7bff;font-weight:500;white-space:nowrap">{{ step.year }}</span>
+                <span data-r="jline" style="flex:1;height:2px;border-radius:2px;margin-right:-24px;background:linear-gradient(90deg,rgba(57,255,142,.6),rgba(43,123,255,.45))"></span>
               </div>
               <div style="padding:26px;border-radius:20px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(16px);transition:transform .4s,border-color .4s" style-hover="transform:translateY(-6px);border-color:rgba(57,255,142,.3)">
                 <h3 style="font-size:20px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em">{{ step.role }}</h3>
@@ -271,55 +300,12 @@
       </div>
     </section>
 
-    <!-- SOCIAL MEDIA GROWTH PLANS -->
-    <section data-screen-label="Pricing" style="position:relative;padding:clamp(80px,11vh,150px) clamp(20px,6vw,90px);max-width:1300px;margin:0 auto">
-      <div style="position:absolute;top:16%;left:50%;transform:translateX(-50%);width:72%;height:64%;background:radial-gradient(circle,rgba(57,255,142,.1),rgba(43,123,255,.05) 45%,transparent 70%);filter:blur(64px);pointer-events:none"></div>
-      <div data-reveal style="position:relative;text-align:center;margin-bottom:58px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#39ff8e;margin-bottom:16px">// 05 — Services</div>
-        <h2 style="font-size:clamp(34px,5.4vw,76px);font-weight:700;line-height:.98;letter-spacing:-.03em;margin-bottom:20px">Social Media Growth Plans</h2>
-        <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:rgba(245,245,247,.6);max-width:600px;margin:0 auto;text-wrap:pretty">Affordable social media management packages designed to help businesses stay active, professional, and visible online.</p>
-      </div>
-      <div data-r="pricegrid" style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch">
-        <sc-for list="{{ plans }}" as="plan" hint-placeholder-count="3">
-          <div data-reveal style="position:relative;display:flex">
-            <div data-tilt data-cursor style="position:relative;width:100%;display:flex;flex-direction:column;padding:38px 30px;border-radius:24px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(22px);box-shadow:0 30px 60px rgba(0,0,0,.4);transform-style:preserve-3d;transition:box-shadow .4s,border-color .4s" style-hover="box-shadow:0 44px 90px rgba(0,0,0,.55),0 0 60px rgba(57,255,142,.12);border-color:rgba(57,255,142,.35)">
-              <sc-if value="{{ plan.popular }}" hint-placeholder-val="{{ false }}">
-                <div style="position:absolute;inset:-1px;border-radius:24px;border:1.5px solid rgba(57,255,142,.55);box-shadow:0 0 60px rgba(57,255,142,.22);pointer-events:none"></div>
-                <div style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:7px 18px;border-radius:30px;background:linear-gradient(135deg,#2b7bff,#39ff8e);color:#050505;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 26px rgba(57,255,142,.45);z-index:2">★ Most Popular</div>
-              </sc-if>
-              <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#39ff8e;margin-bottom:6px">{{ plan.name }}</div>
-                <div style="font-size:13px;color:rgba(245,245,247,.5);margin-bottom:24px">{{ plan.tagline }}</div>
-                <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;margin-bottom:26px">
-                  <span data-countup="{{ plan.price }}" data-prefix="₹" style="font-size:clamp(32px,3.4vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap">₹0</span>
-                  <span style="font-size:14px;color:rgba(245,245,247,.5)">/ Month</span>
-                </div>
-                <div style="height:1px;background:rgba(255,255,255,.08);margin-bottom:24px"></div>
-                <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px">
-                  <sc-for list="{{ plan.features }}" as="f" hint-placeholder-count="5">
-                    <div style="display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.45;color:rgba(245,245,247,.82)">
-                      <span style="flex-shrink:0;width:20px;height:20px;border-radius:50%;background:rgba(57,255,142,.14);color:#39ff8e;display:flex;align-items:center;justify-content:center;font-size:11px;margin-top:1px">✓</span><span style="flex:1;min-width:0">{{ f }}</span>
-                    </div>
-                  </sc-for>
-                </div>
-                <button data-magnetic data-cursor onClick="{{ plan.go }}" style="margin-top:auto;padding:15px;border-radius:40px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#f5f5f7;font-size:15px;font-weight:600" style-hover="border-color:rgba(57,255,142,.5);background:rgba(57,255,142,.1);color:#39ff8e">Contact Me</button>
-              </div>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-      <div data-reveal style="position:relative;margin-top:50px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
-        <p style="font-size:clamp(18px,2.2vw,24px);font-weight:600;letter-spacing:-.01em">Need a custom package?<br><span style="display:inline-block;margin-top:8px;color:rgba(245,245,247,.55);font-weight:400;font-size:16px">Contact me for a tailored social media solution.</span></p>
-        <button data-magnetic data-cursor onClick="{{ goContact }}" style="padding:16px 34px;border-radius:40px;border:1px solid rgba(57,255,142,.4);background:rgba(57,255,142,.07);color:#39ff8e;font-size:15px;font-weight:600" style-hover="background:rgba(57,255,142,.15)">Get Custom Quote →</button>
-      </div>
-    </section>
-
     <!-- CONTACT -->
     <section id="contact" data-screen-label="Contact" style="position:relative;padding:clamp(80px,11vh,150px) clamp(20px,6vw,90px) 80px;max-width:1200px;margin:0 auto">
-      <div data-reveal style="position:relative;border-radius:36px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);backdrop-filter:blur(24px);padding:clamp(40px,6vw,80px)">
+      <div data-reveal data-r="contactcard" style="position:relative;border-radius:36px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);backdrop-filter:blur(24px);padding:clamp(40px,6vw,80px)">
         <div style="position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:80%;height:120%;background:radial-gradient(circle,rgba(43,123,255,.22),transparent 60%);filter:blur(50px);pointer-events:none"></div>
         <div style="position:relative;z-index:1;text-align:center;margin-bottom:48px">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#39ff8e;margin-bottom:20px">// 06 — Contact</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#39ff8e;margin-bottom:20px">// 05 — Contact</div>
           <h2 style="font-size:clamp(34px,6vw,80px);font-weight:700;line-height:1;letter-spacing:-.03em;margin-bottom:20px;text-wrap:balance">Let's Create<br>Something <span style="background:linear-gradient(90deg,#2b7bff,#39ff8e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Amazing</span></h2>
           <p style="font-size:16px;color:rgba(245,245,247,.6);max-width:440px;margin:0 auto">Have a project in mind? Let's turn it into an experience worth remembering.</p>
         </div>
@@ -391,58 +377,6 @@
       </div>
     </section>
 
-    <!-- 02 FEATURED PROJECTS -->
-    <section data-screen-label="Featured Projects" style="position:relative;padding:clamp(40px,6vh,80px) clamp(20px,6vw,90px);max-width:1300px;margin:0 auto">
-      <div data-reveal style="margin-bottom:48px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#39ff8e;margin-bottom:16px">// Featured Projects</div>
-        <h2 style="font-size:clamp(34px,5.4vw,76px);font-weight:700;line-height:.98;letter-spacing:-.03em">Case Studies</h2>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:26px">
-        <sc-for list="{{ featured }}" as="p" hint-placeholder-count="5">
-          <div data-reveal data-cursor onClick="{{ p.open }}" data-r="featcard" style="position:relative;display:grid;grid-template-columns:1fr 1.05fr;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);backdrop-filter:blur(16px);min-height:360px;transition:border-color .5s,transform .5s" style-hover="border-color:rgba(57,255,142,.35);transform:translateY(-6px)">
-            <div style="padding:clamp(30px,4vw,52px);display:flex;flex-direction:column;justify-content:center">
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px">
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#2b7bff;padding:6px 14px;border-radius:30px;border:1px solid rgba(43,123,255,.3);background:rgba(43,123,255,.06)">{{ p.cat }}</span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:rgba(245,245,247,.55);padding:6px 14px;border-radius:30px;border:1px solid rgba(255,255,255,.1)">{{ p.featTag }}</span>
-              </div>
-              <h3 style="font-size:clamp(24px,3vw,38px);font-weight:700;line-height:1.04;letter-spacing:-.02em;margin-bottom:10px">{{ p.name }}</h3>
-              <div style="font-size:14px;color:#39ff8e;font-weight:500;margin-bottom:18px">{{ p.client }}</div>
-              <p style="font-size:15px;line-height:1.7;color:rgba(245,245,247,.6);max-width:440px;margin-bottom:26px;text-wrap:pretty">{{ p.desc }}</p>
-              <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff">View case study →</span>
-            </div>
-            <div style="position:relative;overflow:hidden;min-height:300px;background:#0a0a0a">
-              <div style="position:absolute;inset:0;background-image:url('{{ p.img }}');background-size:cover;background-position:center;transition:transform .7s cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"></div>
-              <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.55),transparent 30%)"></div>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </section>
-
-    <!-- 06 3D GALLERY -->
-    <section data-screen-label="3D Gallery" style="position:relative;padding:clamp(50px,7vh,100px) 0;overflow:hidden">
-      <div data-reveal style="text-align:center;padding:0 clamp(20px,6vw,90px);margin-bottom:30px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#39ff8e;margin-bottom:16px">// Gallery Experience</div>
-        <h2 style="font-size:clamp(30px,4.6vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1">A Wall of Framed Work</h2>
-        <p style="font-size:13px;color:rgba(245,245,247,.5);margin-top:14px;font-family:'JetBrains Mono',monospace;letter-spacing:.1em">— drag / swipe to explore —</p>
-      </div>
-      <div id="frameStrip" style="display:flex;gap:34px;overflow-x:auto;overflow-y:hidden;padding:50px clamp(40px,12vw,180px);perspective:1500px;scroll-snap-type:x proximity">
-        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="6">
-          <div data-cursor onClick="{{ p.open }}" style="flex:0 0 auto;scroll-snap-align:center">
-            <div data-frame style="width:min(300px,72vw);transform-style:preserve-3d;will-change:transform">
-              <div style="padding:16px;border-radius:14px;background:linear-gradient(160deg,#1c1c1c,#0b0b0b);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 80px rgba(0,0,0,.6)">
-                <div style="width:100%;height:340px;border-radius:6px;background-image:url('{{ p.img }}');background-size:cover;background-position:center;border:1px solid rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)"></div>
-              </div>
-              <div style="text-align:center;margin-top:18px">
-                <div style="font-size:15px;font-weight:600">{{ p.name }}</div>
-                <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:rgba(245,245,247,.5);margin-top:5px;text-transform:uppercase">{{ p.cat }}</div>
-              </div>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </section>
-
     <!-- 03/05 FILTER + PORTFOLIO WALL -->
     <section data-screen-label="Portfolio Wall" style="position:relative;padding:clamp(40px,6vh,80px) clamp(20px,6vw,90px) clamp(50px,7vh,100px);max-width:1440px;margin:0 auto">
       <div data-reveal style="text-align:center;margin-bottom:40px">
@@ -457,7 +391,7 @@
       <div data-r="gallery" style="column-count:3;column-gap:20px">
         <sc-for list="{{ projectsFiltered }}" as="p" hint-placeholder-count="9">
           <div data-reveal data-tilt data-cursor onClick="{{ p.open }}" style="break-inside:avoid;margin-bottom:20px;position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0a0a0a;transition:border-color .4s,box-shadow .4s;transform-style:preserve-3d" style-hover="border-color:rgba(57,255,142,.4);box-shadow:0 30px 60px rgba(0,0,0,.5)">
-            <div style="width:100%;height:{{ p.h }};background-image:url('{{ p.img }}');background-size:cover;background-position:center;transition:transform .6s cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.07)"></div>
+            <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" style="display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.04)">
             <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,5,5,.92));opacity:0;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:22px" style-hover="opacity:1">
               <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#39ff8e;text-transform:uppercase;margin-bottom:8px">{{ p.cat }}</span>
               <span style="font-size:18px;font-weight:600;line-height:1.15;margin-bottom:8px">{{ p.name }}</span>
@@ -465,84 +399,6 @@
             </div>
           </div>
         </sc-for>
-      </div>
-    </section>
-
-    <!-- SOCIAL MEDIA PACKAGES -->
-    <section data-screen-label="Packages" style="position:relative;padding:clamp(40px,6vh,80px) clamp(20px,6vw,90px) clamp(40px,6vh,80px);max-width:1300px;margin:0 auto">
-      <div style="position:absolute;top:10%;left:50%;transform:translateX(-50%);width:72%;height:50%;background:radial-gradient(circle,rgba(57,255,142,.1),rgba(43,123,255,.05) 45%,transparent 70%);filter:blur(64px);pointer-events:none"></div>
-      <div data-reveal style="position:relative;text-align:center;margin-bottom:54px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#39ff8e;margin-bottom:16px">// Pricing &amp; Plans</div>
-        <h2 style="font-size:clamp(32px,5vw,68px);font-weight:700;line-height:.98;letter-spacing:-.03em;margin-bottom:18px">Social Media Packages</h2>
-        <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:rgba(245,245,247,.6);max-width:560px;margin:0 auto;text-wrap:pretty">Simple, transparent pricing — pick a plan and stay consistently visible online.</p>
-      </div>
-      <div data-r="pricegrid" style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch">
-        <sc-for list="{{ plans }}" as="plan" hint-placeholder-count="3">
-          <div data-reveal style="position:relative;display:flex">
-            <div data-tilt data-cursor style="position:relative;width:100%;display:flex;flex-direction:column;padding:38px 30px;border-radius:24px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(22px);box-shadow:0 30px 60px rgba(0,0,0,.4);transform-style:preserve-3d;transition:box-shadow .4s,border-color .4s" style-hover="box-shadow:0 44px 90px rgba(0,0,0,.55),0 0 60px rgba(57,255,142,.12);border-color:rgba(57,255,142,.35)">
-              <sc-if value="{{ plan.popular }}" hint-placeholder-val="{{ false }}">
-                <div style="position:absolute;inset:-1px;border-radius:24px;border:1.5px solid rgba(57,255,142,.55);box-shadow:0 0 60px rgba(57,255,142,.22);pointer-events:none"></div>
-                <div style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:7px 18px;border-radius:30px;background:linear-gradient(135deg,#2b7bff,#39ff8e);color:#050505;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 26px rgba(57,255,142,.45);z-index:2">★ Most Popular</div>
-              </sc-if>
-              <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#39ff8e;margin-bottom:6px">{{ plan.name }}</div>
-                <div style="font-size:13px;color:rgba(245,245,247,.5);margin-bottom:24px">{{ plan.tagline }}</div>
-                <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;margin-bottom:26px">
-                  <span data-countup="{{ plan.price }}" data-prefix="₹" style="font-size:clamp(32px,3.4vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap">₹0</span>
-                  <span style="font-size:14px;color:rgba(245,245,247,.5)">/ Month</span>
-                </div>
-                <div style="height:1px;background:rgba(255,255,255,.08);margin-bottom:24px"></div>
-                <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px">
-                  <sc-for list="{{ plan.features }}" as="f" hint-placeholder-count="5">
-                    <div style="display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.45;color:rgba(245,245,247,.82)">
-                      <span style="flex-shrink:0;width:20px;height:20px;border-radius:50%;background:rgba(57,255,142,.14);color:#39ff8e;display:flex;align-items:center;justify-content:center;font-size:11px;margin-top:1px">✓</span><span style="flex:1;min-width:0">{{ f }}</span>
-                    </div>
-                  </sc-for>
-                </div>
-                <button data-magnetic data-cursor onClick="{{ plan.go }}" style="margin-top:auto;padding:15px;border-radius:40px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#f5f5f7;font-size:15px;font-weight:600" style-hover="border-color:rgba(57,255,142,.5);background:rgba(57,255,142,.1);color:#39ff8e">Contact Me</button>
-              </div>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-
-      <div data-reveal style="position:relative;margin-top:80px">
-        <div style="text-align:center;margin-bottom:34px">
-          <h3 style="font-size:clamp(24px,3.2vw,40px);font-weight:700;letter-spacing:-.02em">Compare Plans</h3>
-        </div>
-        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
-          <div data-r="comptable" style="min-width:660px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);backdrop-filter:blur(16px)">
-            <div style="display:flex;flex-direction:column">
-              <div style="height:88px;display:flex;align-items:center;padding:0 26px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,245,247,.5);border-bottom:1px solid rgba(255,255,255,.08)">Features</div>
-              <sc-for list="{{ compare.features }}" as="feat" hint-placeholder-count="6">
-                <div style="height:62px;display:flex;align-items:center;padding:0 26px;font-size:14px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.05)">{{ feat }}</div>
-              </sc-for>
-            </div>
-            <sc-for list="{{ compare.cols }}" as="col" hint-placeholder-count="3">
-              <div style="position:relative;display:flex;flex-direction:column;text-align:center">
-                <sc-if value="{{ col.popular }}" hint-placeholder-val="{{ false }}">
-                  <div style="position:absolute;inset:0;background:rgba(57,255,142,.045);border-left:1px solid rgba(57,255,142,.22);border-right:1px solid rgba(57,255,142,.22);pointer-events:none"></div>
-                </sc-if>
-                <div style="position:relative;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-bottom:1px solid rgba(255,255,255,.08)">
-                  <span style="font-size:16px;font-weight:700">{{ col.name }}</span>
-                  <sc-if value="{{ col.popular }}" hint-placeholder-val="{{ false }}"><span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#39ff8e">Popular</span></sc-if>
-                </div>
-                <sc-for list="{{ col.cells }}" as="cell" hint-placeholder-count="6">
-                  <div style="position:relative;height:62px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,255,255,.05)">
-                    <sc-if value="{{ cell.yes }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:rgba(57,255,142,.14);color:#39ff8e;font-size:13px">✓</span></sc-if>
-                    <sc-if value="{{ cell.no }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,255,255,.04);color:rgba(245,245,247,.28);font-size:12px">✕</span></sc-if>
-                    <sc-if value="{{ cell.num }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;font-weight:600">{{ cell.num }}</span></sc-if>
-                  </div>
-                </sc-for>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-      </div>
-
-      <div data-reveal style="position:relative;margin-top:60px;text-align:center">
-        <h3 style="font-size:clamp(24px,3.2vw,42px);font-weight:700;letter-spacing:-.02em;margin-bottom:26px;text-wrap:balance">Ready to grow your social media presence?</h3>
-        <button data-magnetic data-cursor onClick="{{ goContact }}" style="padding:16px 36px;border-radius:40px;border:none;background:linear-gradient(135deg,#2b7bff,#39ff8e);color:#050505;font-size:16px;font-weight:700;box-shadow:0 14px 42px rgba(43,123,255,.35)">Contact Me</button>
       </div>
     </section>
 
@@ -581,13 +437,13 @@
         <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#39ff8e;margin-bottom:16px">// 01 — Design Philosophy</div>
         <h2 style="font-size:clamp(34px,5.4vw,76px);font-weight:700;line-height:.98;letter-spacing:-.03em">My Design Process</h2>
       </div>
-      <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px">
-        <div style="position:absolute;top:34px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(43,123,255,.5),rgba(57,255,142,.5),transparent);z-index:0"></div>
+      <div data-r="journey" style="position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:24px">
         <sc-for list="{{ uiProcess }}" as="s" hint-placeholder-count="5">
-          <div data-reveal data-cursor style="position:relative;z-index:1">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px">
+          <div data-reveal data-cursor data-r="jstep" style="position:relative;z-index:1">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
               <span style="width:18px;height:18px;border-radius:50%;background:#050505;border:2px solid #39ff8e;box-shadow:0 0 18px rgba(57,255,142,.6);flex-shrink:0"></span>
               <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#2b7bff;font-weight:500">{{ s.n }}</span>
+              <span data-r="jline" style="flex:1;height:2px;border-radius:2px;margin-right:-24px;background:linear-gradient(90deg,rgba(57,255,142,.6),rgba(43,123,255,.45))"></span>
             </div>
             <div style="padding:24px;border-radius:20px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(16px);min-height:150px;transition:transform .4s,border-color .4s" style-hover="transform:translateY(-6px);border-color:rgba(57,255,142,.3)">
               <h3 style="font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em">{{ s.t }}</h3>
@@ -795,18 +651,19 @@
 
   <!-- LIGHTBOX / CASE MODAL -->
   <sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
-  <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:8000;background:rgba(5,5,5,.82);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,60px);overflow-y:auto">
-    <div onClick="{{ stop }}" style="position:relative;width:100%;max-width:980px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0a0a0a;box-shadow:0 60px 140px rgba(0,0,0,.8);display:grid;grid-template-columns:1fr 1fr;min-height:460px;cursor:none">
-      <button data-cursor onClick="{{ closeLightbox }}" style="position:absolute;top:18px;right:18px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(5,5,5,.6);backdrop-filter:blur(10px);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center">✕</button>
-      <div style="position:relative;min-height:300px;background:{{ lightbox.grad }}">
+  <div onClick="{{ closeLightbox }}" data-lenis-prevent data-r="lbwrap" style="position:fixed;inset:0;z-index:8000;background:rgba(5,5,5,.82);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,60px);overflow-y:auto;overscroll-behavior:contain">
+    <div onClick="{{ stop }}" data-r="lbox" style="position:relative;width:100%;max-width:1100px;height:min(86vh,860px);border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0a0a0a;box-shadow:0 60px 140px rgba(0,0,0,.8);display:grid;grid-template-columns:1.1fr 1fr;cursor:none">
+      <button data-cursor onClick="{{ closeLightbox }}" style="position:absolute;top:18px;right:18px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(5,5,5,.85);backdrop-filter:blur(10px);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center">✕</button>
+      <div data-r="lbimg" style="position:relative;min-height:300px;height:100%;overflow-y:auto;overscroll-behavior:contain;background:{{ lightbox.grad }}">
         <sc-if value="{{ lightbox.img }}" hint-placeholder-val="{{ false }}">
-          <div style="width:100%;height:100%;min-height:300px;background-image:url('{{ lightbox.img }}');background-size:cover;background-position:center"></div>
+          <img src="{{ lightbox.img }}" alt="{{ lightbox.name }}" style="display:block;width:100%;height:auto">
         </sc-if>
         <sc-if value="{{ lightbox.noImg }}" hint-placeholder-val="{{ true }}">
           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 12px)"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.4);text-transform:uppercase;text-align:center">{{ lightbox.name }}<br>[ design preview ]</span></div>
         </sc-if>
       </div>
-      <div style="padding:clamp(28px,4vw,46px);display:flex;flex-direction:column;justify-content:center;max-height:84vh;overflow-y:auto">
+      <div data-r="lbtext" style="padding:clamp(28px,4vw,46px);padding-top:clamp(64px,7vw,72px);display:flex;flex-direction:column;height:100%;overflow-y:auto;overscroll-behavior:contain">
+        <div style="margin:auto 0">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#39ff8e;margin-bottom:14px">{{ lightbox.cat }}</div>
         <h3 style="font-size:clamp(24px,3.2vw,38px);font-weight:700;line-height:1.04;letter-spacing:-.02em;margin-bottom:22px">{{ lightbox.name }}</h3>
         <div style="display:flex;flex-direction:column;gap:13px;margin-bottom:24px">
@@ -826,6 +683,7 @@
             <p style="font-size:15px;line-height:1.7;color:rgba(245,245,247,.62);text-wrap:pretty;white-space:pre-line">{{ lightbox.overview }}</p>
           </div>
         </sc-if>
+        </div>
       </div>
     </div>
   </div>
@@ -925,24 +783,20 @@ class Component extends DCLogic {
       return item;
     });
 
-    const plans = [
-      { name: 'Starter Plan', price: 1500, popular: false, tagline: 'Stay consistent online', features: ['10 Custom Social Media Posts', 'Festival Post Included', 'Basic Graphic Design', 'Professional Content Layout', 'WhatsApp Support'], go: (page === 'home' ? scrollTo('contact') : go('home')) },
-      { name: 'Growth Plan', price: 3000, popular: true, tagline: 'Build a recognisable brand', features: ['20 Custom Social Media Posts', 'Festival Post Included', 'Creative Design Concepts', 'Brand Consistent Designs', 'Priority Support'], go: (page === 'home' ? scrollTo('contact') : go('home')) },
-      { name: 'Business Plan', price: 5000, popular: false, tagline: 'Hands-off, fully managed', features: ['Complete Social Media Handling', '20+ Custom Posts', 'Festival Posts Included', 'Content Posting & Scheduling', 'Account Management', 'Creative Strategy Support'], go: (page === 'home' ? scrollTo('contact') : go('home')) }
-    ];
-
-    const Y = { yes: true }, N = { no: true };
-    const compare = {
-      features: ['Posts / Month', 'Festival Posts', 'Custom Graphics', 'Content Posting', 'Account Management', 'Priority Support'],
-      cols: [
-        { name: 'Starter', popular: false, cells: [{ num: '10' }, Y, Y, N, N, N] },
-        { name: 'Growth', popular: true, cells: [{ num: '20' }, Y, Y, N, N, Y] },
-        { name: 'Business', popular: false, cells: [{ num: '20+' }, Y, Y, Y, Y, Y] }
-      ]
-    };
-
     const projectCat = st.projectCat || 'All';
     const projectsRaw = [
+      { name: 'Turnkey — Three Numbers for 2027', client: 'Turnkey', cat: 'Marketing', industry: 'Digital Marketing Agency', tools: 'Photoshop, Canva', type: 'New Year Planning Post', objective: 'Help small businesses start the year by choosing what to measure before choosing channels.', style: 'Calm editorial still life', img: 'assets/proj-turnkey-three-numbers.webp',
+        desc: 'A January planning post built around a stone key whose three holes carry the numbers that matter — enquiries by source, time to first reply and conversions. Soft paper texture and a deep navy disc keep the message quiet and confident.' },
+      { name: 'Turnkey — Before 31 January', client: 'Turnkey', cat: 'Marketing', industry: 'Digital Marketing Agency', tools: 'Photoshop, Canva', type: 'Seasonal Tips for Accountants', objective: 'Give accountants three practical fixes to handle the January tax-deadline rush.', style: 'Bold retro illustration', img: 'assets/proj-turnkey-before-31-january.webp',
+        desc: 'A ringing phone on a teetering stack of paperwork beside a JAN 31 calendar — instant deadline tension. Three numbered tip cards (enquiry form, auto-reply, Google profile) turn the panic into a clear checklist.' },
+      { name: 'Turnkey — 4 Gaps Between Your Channels', client: 'Turnkey', cat: 'Marketing', industry: 'Digital Marketing Agency', tools: 'Photoshop, Canva', type: 'Carousel Cover', objective: 'Show how leads leak between posts, ads, content and enquiries.', style: 'Vintage collage', img: 'assets/proj-turnkey-four-gaps.webp',
+        desc: 'A surreal collage of glass pipes linking a phone, laptop, shopfront and letter tray, with envelopes spilling out at four numbered breaks — a memorable visual for where marketing channels lose enquiries.' },
+      { name: 'Turnkey — Inside a Website Quote', client: 'Turnkey', cat: 'Marketing', industry: 'Digital Marketing Agency', tools: 'Photoshop, Canva', type: 'Educational Infographic', objective: 'Teach buyers the six questions to ask every website supplier.', style: 'Engraved plate illustration', img: 'assets/proj-turnkey-website-quote.webp',
+        desc: 'Styled like a numbered engraving plate: an open box of tools — pen, plug, grid paper, brush and wrench — each tagged to one part of a website quote, with a tidy legend underneath.' },
+      { name: 'Turnkey — Freelancer, In-House or Agency?', client: 'Turnkey', cat: 'Marketing', industry: 'Digital Marketing Agency', tools: 'Photoshop, Canva', type: 'Comic-Style Comparison', objective: 'Explain when each hiring option fits, and position the agency for joined-up work.', style: 'Pop-art comic panels', img: 'assets/proj-turnkey-freelancer-agency.webp',
+        desc: 'Three halftone comic panels compare a freelancer’s café table, an in-house desk and a connected agency table, finished with a “That’s us” burst — playful, clear and on-brand.' },
+      { name: 'Turnkey — 12 Days Without a Reply', client: 'Turnkey', cat: 'Marketing', industry: 'Digital Marketing Agency', tools: 'Photoshop, Canva', type: 'Holiday Auto-Reply Reminder', objective: 'Remind businesses to set a holiday auto-reply so festive enquiries are not left waiting.', style: 'Cinematic night scene', img: 'assets/proj-turnkey-12-days.webp',
+        desc: 'A lone phone lit by moonlight beside a Christmas tree, with a 23 Dec → 4 Jan timeline along the bottom — a moody, story-led reminder of what twelve days of silence feels like to a customer.' },
       { name: 'Mahakal Ujjain — Heritage Stamp', client: 'Heritage Series', cat: 'Festivals', type: 'Creative Heritage Poster', featTag: 'Creative Heritage Poster', industry: 'Tourism & Heritage', objective: 'Reimagine Ujjain\u2019s Mahakaleshwar Jyotirlinga as a collectible postage-stamp concept that celebrates the city of Mahakaal.', style: 'Vintage philately meets modern blue duotone', tools: 'Photoshop, Illustrator', img: 'assets/proj-ujjain-stamp.png', h: '470px', featured: true,
         desc: 'A commemorative \u201cIndia Post\u201d stamp concept for the Shri Mahakaleshwar Jyotirlinga \u2014 pairing a duotone temple photograph with authentic perforated edges, postmark detailing and refined typography to turn a sacred landmark into a piece of collectible design.' },
       { name: 'PET-TEP — Vaccination Campaign', client: 'PET-TEP Clinic & Grooming Centre', cat: 'Healthcare', type: 'Veterinary Clinic Marketing', featTag: 'Veterinary Clinic Marketing', industry: 'Veterinary Healthcare', objective: 'Drive vaccination bookings with an emotional, trust-building visual that positions the clinic as caring and professional.', style: 'Warm editorial, window-frame storytelling', tools: 'Photoshop', img: 'assets/proj-pettep-vaccine.png', h: '430px', featured: true,
@@ -1087,10 +941,9 @@ class Component extends DCLogic {
       ],
       contacts: [
         { icon: '✆', label: 'Phone', value: '+91 70893 45954', href: 'tel:+917089345954' },
-        { icon: '✉', label: 'Email', value: 'patidarshivani150@gmail.com', href: 'mailto:patidarshivani150@gmail.com' },
-        { icon: 'in', label: 'LinkedIn', value: 'in/shivani-patidar-uiux', href: 'https://www.linkedin.com/in/shivani-patidar-uiux/' }
+        { icon: '✉', label: 'Email', value: 'patidarshivani150@gmail.com', href: 'mailto:patidarshivani150@gmail.com' }
       ],
-      catChips, galleryFiltered, cases, plans, compare,
+      catChips, galleryFiltered, cases,
       projects, projectsFiltered, pfilters, featured, stats,
       uiProjects, uiProcess, uiSkills, uiStats, beforeAfter, whyCards,
       lightbox: st.lightbox || null,
